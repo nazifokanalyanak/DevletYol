@@ -1,0 +1,17 @@
+{
+  "id": "kira_artis_itiraz",
+  "title": "Kira Artış İtirazı",
+  "description": "Sözleşmeye/kanuna aykırı kira artışı itirazı.",
+  "doc_template": "kira_artis_itiraz.txt.j2",
+  "deadline_days": 30,
+  "legal_note": "Konut kira artışlarında TBK ve güncel kira sınırları dikkate alınmalıdır.",
+  "questions": [
+    { "var": "kiraci_ad_soyad", "label": "Kiracı Ad Soyad", "type": "text", "required": true },
+    { "var": "kiraya_veren_ad", "label": "Ev Sahibi Ad Soyad/Unvan", "type": "text", "required": true },
+    { "var": "konut_adresi", "label": "Konut Adresi", "type": "textarea", "required": true },
+    { "var": "mevcut_kira", "label": "Mevcut Kira (TL)", "type": "text", "required": true },
+    { "var": "talep_edilen_artis", "label": "Talep Edilen Artış Oranı/Tutar", "type": "text", "required": true },
+    { "var": "sozlesme_tarihi", "label": "Sözleşme Tarihi", "type": "text" },
+    { "var": "kiraci_iletisim", "label": "Kiracı Telefon/E-posta", "type": "text" }
+  ]
+}

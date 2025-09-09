@@ -1,0 +1,14 @@
+{
+  "id": "is_basvuru",
+  "title": "İş Başvuru Dilekçesi",
+  "description": "Şirketlere resmi iş başvurusu dilekçesi.",
+  "deadline_days": 30,
+  "doc_template": "is_basvuru.txt.j2",
+  "questions": [
+    {"var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true},
+    {"var": "iletisim", "label": "Telefon / E-posta", "type": "text", "required": true},
+    {"var": "firma", "label": "Başvurulan Firma", "type": "text", "required": true},
+    {"var": "pozisyon", "label": "Pozisyon", "type": "text", "required": true},
+    {"var": "metin", "label": "Kendinizi Tanıtın / Başvuru Gerekçesi", "type": "textarea", "required": true}
+  ]
+}

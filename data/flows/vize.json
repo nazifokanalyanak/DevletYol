@@ -1,0 +1,14 @@
+{
+  "id": "vize",
+  "title": "Vize / Konsolosluk Başvurusu",
+  "description": "Vize, çalışma izni, oturum başvurusu için dilekçe.",
+  "deadline_days": 60,
+  "doc_template": "vize.txt.j2",
+  "questions": [
+    {"var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true},
+    {"var": "pasaport", "label": "Pasaport No", "type": "text", "required": true},
+    {"var": "ulke", "label": "Başvurulan Ülke", "type": "text", "required": true},
+    {"var": "tur", "label": "Başvuru Türü (Vize, Çalışma, Oturum)", "type": "text", "required": true},
+    {"var": "gerekce", "label": "Gerekçe", "type": "textarea", "required": true}
+  ]
+}

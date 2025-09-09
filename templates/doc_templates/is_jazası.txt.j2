@@ -1,0 +1,20 @@
+T.C.
+SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI’NA
+
+Konu: İş kazası bildirimi
+
+Sayın Yetkili,
+
+{{ isyeri_unvan }} işyerinde {{ kaza_tarih }} {{ kaza_saat if kaza_saat else "" }} tarihinde, {{ kaza_yeri }} mevkiinde tarafımca/çalışanımızca iş kazası meydana gelmiştir. Olay özeti aşağıda bilgilerinize sunulmuştur:
+
+{{ olay_ozeti }}
+
+Tanıklar: {{ taniklar if taniklar else "-" }}.
+
+İşbu dilekçe ile 5510 sayılı Kanun ve ilgili mevzuat kapsamında iş kazasının bildirimini yapar, gerekli işlemlerin tesisini arz ederim.
+
+Ad Soyad : {{ ad_soyad }}
+T.C. Kimlik No : {{ tc_kimlik }}
+İşyeri/İşveren : {{ isyeri_unvan }}
+Tarih : {{ today }}
+İmza

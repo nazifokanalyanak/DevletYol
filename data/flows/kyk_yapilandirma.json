@@ -1,0 +1,17 @@
+{
+  "id": "kyk_yapilandirma",
+  "title": "KYK Borç Yapılandırma Talebi",
+  "description": "Geri ödeme planı/yapılandırma talebi.",
+  "doc_template": "kyk_yapilandirma.txt.j2",
+  "deadline_days": 30,
+  "legal_note": "Dönemsel yapılandırmalara ilişkin duyuruları kontrol ediniz.",
+  "questions": [
+    { "var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true },
+    { "var": "tc_kimlik", "label": "T.C. Kimlik No", "type": "text", "validate": "tc" },
+    { "var": "universite", "label": "Üniversite/Program", "type": "text" },
+    { "var": "borc_tutari", "label": "Borç Tutarı (TL)", "type": "text" },
+    { "var": "odeme_onerisi", "label": "Ödeme Önerisi (taksit vb.)", "type": "textarea", "required": true },
+    { "var": "telefon", "label": "Telefon", "type": "text", "validate": "phone" },
+    { "var": "email", "label": "E-posta", "type": "text", "validate": "email" }
+  ]
+}

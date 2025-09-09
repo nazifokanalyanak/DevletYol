@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-10 col-xl-8">
+    <div class="card app-card">
+      <div class="card-body p-4 p-md-5">
+        <h4 class="mb-4">{{ flow.title }} — {{ t("Preview") }}</h4>
+
+        {% if flow.legal_note %}
+          <div class="alert alert-light border">
+            <strong>{{ t("Legal Note") }}:</strong> {{ flow.legal_note }}
+          </div>
+        {% endif %}
+        {% if deadline_days and deadline_days>0 %}
+          <div class="alert alert-info">
+            <strong>{{ t("Deadline") }}:</strong> {{ deadline_days }} gün ({{ deadline_date }})
+          </div>
+        {% endif %}
+
+        {% if doc_text %}
+          <pre class="p-3 bg-white border rounded" style="white-space:pre-wrap">{{ doc_text }}</pre>
+
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-success" href="{{ url_for('download_docx', flow_id=flow.id) }}">{{ t("Download DOCX") }}</a>
+            <a class="btn btn-outline-primary" href="{{ url_for('print_view', flow_id=flow.id) }}" target="_blank">{{ t("Download PDF") }}</a>
+            {% if deadline_days and deadline_days > 0 %}
+              <a class="btn btn-outline-secondary" href="{{ url_for('download_ics', flow_id=flow.id) }}">{{ t("Download ICS") }}</a>
+            {% endif %}
+            <a class="btn btn-light" href="{{ url_for('run_flow', flow_id=flow.id, step_index=0) }}">{{ t("Start Over") }}</a>
+          </div>
+        {% endif %}
+
+        <hr class="my-4">
+
+        <h6>Girdiğin Bilgiler</h6>
+        <ul class="mb-3">
+          {% for k, v in answers.items() %}
+            <li><strong>{{ k }}:</strong> {{ v }}</li>
+          {% endfor %}
+        </ul>
+
+        <div class="border rounded p-3">
+          <div class="mb-2">{{ t("Feedback Q") }}</div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-success" data-rate="yes">{{ t("Yes") }}</button>
+            <button class="btn btn-sm btn-warning" data-rate="partly">{{ t("Partly") }}</button>
+            <button class="btn btn-sm btn-danger" data-rate="no">{{ t("No") }}</button>
+          </div>
+          <div id="fbMsg" class="mt-2 small text-muted"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var box = document.currentScript.parentElement;
+  var msg = document.getElementById('fbMsg');
+  var btns = box.querySelectorAll('[data-rate]');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var rating = b.getAttribute('data-rate');
+      fetch("{{ url_for('api_feedback') }}", {
+        method: "POST",
+        headers: { "Content-Type":"application/json" },
+        body: JSON.stringify({ flow_id: "{{ flow.id }}", rating: rating })
+      }).then(r=>r.json()).then(j=>{
+        if (j.ok) msg.textContent = "{{ t('Saved') }}";
+      });
+    });
+  });
+})();
+</script>
+{% endblock %}

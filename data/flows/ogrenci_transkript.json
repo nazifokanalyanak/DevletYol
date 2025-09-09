@@ -1,0 +1,13 @@
+{
+  "id": "ogrenci_transkript",
+  "title": "Öğrenci İşleri – Transkript Talebi",
+  "description": "Transkript (not dökümü) talebi için dilekçe.",
+  "deadline_days": 7,
+  "doc_template": "ogrenci_transkript.txt.j2",
+  "questions": [
+    {"var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true},
+    {"var": "ogrenci_no", "label": "Öğrenci No", "type": "text", "required": true},
+    {"var": "universite", "label": "Üniversite", "type": "text", "required": true},
+    {"var": "fakulte", "label": "Fakülte / Bölüm", "type": "text", "required": true}
+  ]
+}

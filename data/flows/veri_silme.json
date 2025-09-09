@@ -1,0 +1,12 @@
+{
+  "id": "veri_silme",
+  "title": "GDPR/KVKK Veri Silme Talebi",
+  "description": "Kişisel verilerin silinmesi talebi.",
+  "deadline_days": 30,
+  "doc_template": "veri_silme.txt.j2",
+  "questions": [
+    {"var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true},
+    {"var": "firma", "label": "Kurum/Firma", "type": "text", "required": true},
+    {"var": "veri", "label": "Silinmesi İstenen Veriler", "type": "textarea", "required": true}
+  ]
+}

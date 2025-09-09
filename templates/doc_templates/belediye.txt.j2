@@ -1,0 +1,16 @@
+T.C.
+{{ belediye_adi | upper }} BELEDİYE BAŞKANLIĞI’NA
+
+Konu: {{ konu }}
+
+Sayın Başkanlık,
+
+{{ adres }} adresinde ikamet etmekteyim. Aşağıdaki hususu bilgilerinize sunar ve gereğini arz ederim:
+
+{{ metin }}
+
+Ad Soyad : {{ ad_soyad }}
+T.C. Kimlik No : {{ tc_kimlik if tc_kimlik else "-" }}
+Adres : {{ adres }}
+Tarih : {{ today }}
+İmza

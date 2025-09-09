@@ -1,0 +1,13 @@
+{
+  "id": "consumer",
+  "title": "Tüketici Şikâyeti (Global)",
+  "description": "Şirketlere iade/şikâyet dilekçesi.",
+  "deadline_days": 30,
+  "doc_template": "consumer.txt.j2",
+  "questions": [
+    {"var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true},
+    {"var": "firma", "label": "Firma / Mağaza", "type": "text", "required": true},
+    {"var": "urun", "label": "Ürün/Hizmet", "type": "text", "required": true},
+    {"var": "sorun", "label": "Sorun / Şikâyet", "type": "textarea", "required": true}
+  ]
+}

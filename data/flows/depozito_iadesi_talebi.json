@@ -1,0 +1,16 @@
+{
+  "id": "depozito_iadesi_talebi",
+  "title": "Depozito İadesi Talebi",
+  "description": "Kira bitimi depozito iadesi talebi.",
+  "doc_template": "depozito_iadesi_talebi.txt.j2",
+  "deadline_days": 15,
+  "legal_note": "TBK uyarınca depozito iadesi; hasar yoksa makul sürede iade gerekir.",
+  "questions": [
+    { "var": "kiraci_ad_soyad", "label": "Kiracı Ad Soyad", "type": "text", "required": true },
+    { "var": "ev_sahibi_ad", "label": "Ev Sahibi Ad Soyad/Unvan", "type": "text", "required": true },
+    { "var": "konut_adresi", "label": "Konut Adresi", "type": "textarea", "required": true },
+    { "var": "depozito_tutari", "label": "Depozito Tutarı (TL)", "type": "text", "required": true },
+    { "var": "iban", "label": "IBAN (TR...)", "type": "text", "validate": "iban" },
+    { "var": "teslim_tarihi", "label": "Anahtar Teslim Tarihi", "type": "text" }
+  ]
+}

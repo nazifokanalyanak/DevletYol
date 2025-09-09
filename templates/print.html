@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ flow.title }} — PDF</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 20mm;
+        @bottom-center {
+          content: "Sayfa " counter(page) " / " counter(pages);
+          font-size: 10pt;
+        }
+      }
+      body { font: 12pt "Times New Roman", serif; color:#000; }
+      header, footer { font-size:10pt; color:#444; }
+      header { margin-bottom: 10mm; }
+      .letter { white-space: pre-wrap; }
+      .sig { margin-top: 20mm; }
+      .sig .line { margin-top: 20mm; border-top:1px solid #000; width: 70mm; }
+      .no-print { position: fixed; top: 10px; right: 10px; }
+    </style>
+  </head>
+  <body>
+    <button class="no-print" onclick="window.print()">🖨 Yazdır / PDF Kaydet</button>
+
+    <header>
+      <strong>{{ flow.title }}</strong><br>
+      {{ full_name }} — {{ today }}
+    </header>
+
+    <main class="letter">
+      {{ doc_text }}
+      <div class="sig">
+        <div>{{ full_name }}</div>
+        <div class="line"></div>
+        <div>Islak İmza</div>
+        <div>Tarih: {{ today }}</div>
+      </div>
+    </main>
+
+    <footer>
+      DevletYol — {{ flow.id }}
+    </footer>
+  </body>
+</html>

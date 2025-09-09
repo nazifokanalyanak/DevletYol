@@ -1,0 +1,19 @@
+{
+  "id": "elektrik_fatura_itiraz",
+  "title": "Elektrik Faturası İtirazı",
+  "description": "Sayaç okuma, ölçüm, kaçak kullanım isnadı, yüksek fatura itirazı.",
+  "doc_template": "elektrik_fatura_itiraz.txt.j2",
+  "deadline_days": 15,
+  "legal_note": "Elektrik faturalarında 15 gün içinde itiraz önerilir; EPDK düzenlemeleri geçerlidir.",
+  "questions": [
+    { "var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true },
+    { "var": "tc_kimlik", "label": "T.C. Kimlik No", "type": "text", "validate": "tc" },
+    { "var": "abonelik_no", "label": "Abonelik/Müşteri No", "type": "text", "required": true },
+    { "var": "fatura_no", "label": "Fatura No / Dönem", "type": "text", "required": true },
+    { "var": "adres", "label": "Tesisat Adresi", "type": "textarea", "required": true },
+    { "var": "itiraz_gerekcesi", "label": "İtiraz Gerekçesi", "type": "textarea", "required": true },
+    { "var": "telefon", "label": "Telefon", "type": "text", "validate": "phone" },
+    { "var": "email", "label": "E-posta", "type": "text", "validate": "email" },
+    { "var": "tarih", "label": "Tarih (gg.aa.yyyy)", "type": "text" }
+  ]
+}

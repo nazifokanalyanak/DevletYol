@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-10 col-xl-8">
+    <div class="card app-card">
+      <div class="card-body p-4 p-md-5">
+        <h3 class="mb-3">{{ t("Privacy") }}</h3>
+        <p>Bu uygulama kişisel verilerinizi sunucuya göndermez; veriler yalnızca bu cihazda oturum (session) ve tarayıcı depolamasında (localStorage) tutulur. Çıktılar cihazınıza indirilir.</p>
+        <ul>
+          <li>Sunucu tarafında <strong>kalıcı log</strong> tutulmaz; form yanıtları <strong>sadece oturumda</strong> saklanır.</li>
+          <li>“Favoriler” ve “Otomatik kaydetme” <strong>localStorage</strong> kullanır; tarayıcıdan temizleyebilirsiniz.</li>
+          <li>“Geri bildirim” yalnızca akış kimliği ve skor (evet/kısmen/hayır) içerir; kişisel veri barındırmaz.</li>
+        </ul>
+        <p>{{ t("Disclaimer") }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

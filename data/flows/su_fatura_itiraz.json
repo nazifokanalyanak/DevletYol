@@ -1,0 +1,17 @@
+{
+  "id": "su_fatura_itiraz",
+  "title": "Su Faturası İtirazı",
+  "description": "Kaçak/arıza, ölçüm ve yüksek fatura itirazı.",
+  "doc_template": "su_fatura_itiraz.txt.j2",
+  "deadline_days": 15,
+  "legal_note": "Belediye/İSU/ASKİ vb. kurumların su tarifeleri ve itiraz prosedürleri geçerlidir.",
+  "questions": [
+    { "var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true },
+    { "var": "abonelik_no", "label": "Abone/Tesisat No", "type": "text", "required": true },
+    { "var": "fatura_no", "label": "Fatura No / Dönem", "type": "text", "required": true },
+    { "var": "adres", "label": "Adres", "type": "textarea", "required": true },
+    { "var": "itiraz_gerekcesi", "label": "İtiraz Gerekçesi", "type": "textarea", "required": true },
+    { "var": "telefon", "label": "Telefon", "type": "text", "validate": "phone" },
+    { "var": "email", "label": "E-posta", "type": "text", "validate": "email" }
+  ]
+}

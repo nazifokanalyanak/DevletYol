@@ -1,0 +1,14 @@
+{
+  "id": "ogrenci_burs",
+  "title": "Öğrenci İşleri – Burs Başvurusu",
+  "description": "Burs başvurusu için dilekçe.",
+  "deadline_days": 30,
+  "doc_template": "ogrenci_burs.txt.j2",
+  "questions": [
+    {"var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true},
+    {"var": "ogrenci_no", "label": "Öğrenci No", "type": "text", "required": true},
+    {"var": "universite", "label": "Üniversite", "type": "text", "required": true},
+    {"var": "fakulte", "label": "Fakülte / Bölüm", "type": "text", "required": true},
+    {"var": "gerekce", "label": "Burs Talep Gerekçesi", "type": "textarea", "required": true}
+  ]
+}

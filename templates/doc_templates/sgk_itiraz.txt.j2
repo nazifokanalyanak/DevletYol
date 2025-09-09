@@ -1,0 +1,19 @@
+T.C.
+{{ sgk_mudurluk | upper }} SOSYAL GÜVENLİK MERKEZİ MÜDÜRLÜĞÜ’NE
+
+Konu: {{ itiraz_konusu }} hakkında itiraz
+
+Sayın Müdürlük,
+
+{{ evrak_rapor_no if evrak_rapor_no else "İlgili evrak/rapor numarasına" }} ilişkin olarak aşağıda belirtilen gerekçelerle İTİRAZ ediyorum:
+
+{{ itiraz_nedeni }}
+
+Deliller: {{ deliller if deliller else "-" }}.
+
+Netice ve Talep: İtirazımın kabulü ile gerekli düzeltme/işlemlerin yapılmasını saygıyla arz ederim.
+
+Ad Soyad : {{ ad_soyad }}
+T.C. Kimlik No : {{ tc_kimlik }}
+Tarih : {{ today }}
+İmza

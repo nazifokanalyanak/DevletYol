@@ -1,0 +1,17 @@
+{
+  "id": "dogalgaz_fatura_itiraz",
+  "title": "Doğalgaz Faturası İtirazı",
+  "description": "Sayaç arızası, kaçak isnadı veya aşırı tüketim itirazı.",
+  "doc_template": "dogalgaz_fatura_itiraz.txt.j2",
+  "deadline_days": 15,
+  "legal_note": "Bölgesel dağıtım şirketi prosedürleri ve EPDK düzenlemeleri geçerlidir.",
+  "questions": [
+    { "var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true },
+    { "var": "abonelik_no", "label": "Abone No", "type": "text", "required": true },
+    { "var": "fatura_no", "label": "Fatura No / Dönem", "type": "text", "required": true },
+    { "var": "adres", "label": "Adres", "type": "textarea", "required": true },
+    { "var": "itiraz_gerekcesi", "label": "İtiraz Gerekçesi", "type": "textarea", "required": true },
+    { "var": "telefon", "label": "Telefon", "type": "text", "validate": "phone" },
+    { "var": "email", "label": "E-posta", "type": "text", "validate": "email" }
+  ]
+}

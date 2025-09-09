@@ -1,0 +1,20 @@
+T.C.
+{{ il_ilce | upper }} TÜKETİCİ HAKEM HEYETİ BAŞKANLIĞI’NA
+
+Konu: Tüketici başvurusu ({{ urun_hizmet }})
+
+Sayın Başkanlık,
+
+{{ satici_unvan }} tarafından temin edilen {{ urun_hizmet }} adlı mal/hizmette ortaya çıkan aşağıdaki ayıp/sorun nedeniyle başvuru yapmaktayım:
+
+{{ sorun }}
+
+Talebim: {{ talep }}. Ödenen bedel: {{ bedel if bedel else "-" }} TL.
+Deliller: {{ deliller if deliller else "-" }}.
+
+6502 sayılı Kanun uyarınca başvurumun kabulü ile talebim doğrultusunda karar verilmesini saygıyla arz ederim.
+
+Ad Soyad : {{ ad_soyad }}
+T.C. Kimlik No : {{ tc_kimlik if tc_kimlik else "-" }}
+Tarih : {{ today }}
+İmza

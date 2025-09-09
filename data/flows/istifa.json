@@ -1,0 +1,13 @@
+{
+  "id": "istifa",
+  "title": "İstifa Mektubu",
+  "description": "Resmi istifa dilekçesi.",
+  "deadline_days": 14,
+  "doc_template": "istifa.txt.j2",
+  "questions": [
+    {"var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true},
+    {"var": "firma", "label": "Şirket Adı", "type": "text", "required": true},
+    {"var": "pozisyon", "label": "Görev/Unvan", "type": "text", "required": true},
+    {"var": "gerekce", "label": "İstifa Gerekçesi", "type": "textarea", "required": false}
+  ]
+}

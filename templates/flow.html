@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <!-- Sol: Form -->
+  <div class="col-12 col-lg-6">
+    <div class="card app-card">
+      <div class="card-body p-4 p-md-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="m-0">{{ flow.title }}</h4>
+          <small class="text-muted">{{ t("Progress") }}: {{ step_index + 1 }}/{{ flow.questions|length }}</small>
+        </div>
+
+        <div class="progress mb-4" role="progressbar" aria-label="progress">
+          <div class="progress-bar"
+               style="width: {{ ((step_index + 1) / (flow.questions|length) * 100)|round(0) }}%">
+            {{ ((step_index + 1) / (flow.questions|length) * 100)|round(0) }}%
+          </div>
+        </div>
+
+        <form method="post" id="flowForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label">{{ question.label }}</label>
+
+            {% if question.type == "textarea" %}
+              <textarea name="{{ question.var }}" class="form-control" rows="6"
+                        aria-label="{{ question.label }}" data-validate="{{ question.get('validate','') }}">{{ current_value }}</textarea>
+            {% else %}
+              <input name="{{ question.var }}" value="{{ current_value }}" class="form-control"
+                     aria-label="{{ question.label }}" data-validate="{{ question.get('validate','') }}">
+            {% endif %}
+
+            {% if question.help %}<div class="form-text">{{ question.help }}</div>{% endif %}
+            {% if error %}<div class="text-danger mt-2">{{ error }}</div>{% endif %}
+            <div class="text-danger mt-2 d-none" id="clientError"></div>
+          </div>
+
+          <div class="d-flex gap-2">
+            {% if step_index > 0 %}
+              <button name="action" value="prev" class="btn btn-outline-secondary">{{ t("Back") }}</button>
+            {% endif %}
+            <button name="action" value="next" class="btn btn-primary" id="nextBtn">{{ t("Next") }}</button>
+            <button name="action" value="restart" class="btn btn-outline-danger ms-auto">{{ t("Start Over") }}</button>
+            <button type="button" id="sampleBtn" class="btn btn-outline-info">{{ t("Sample Fill") }}</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Sağ: Canlı Önizleme -->
+  <div class="col-12 col-lg-6">
+    <div class="card app-card">
+      <div class="card-body p-4 p-md-5">
+        <h5 class="mb-3">{{ t("Live Preview") }}</h5>
+        <pre id="livePreview" class="p-3 bg-white border rounded" style="white-space:pre-wrap; min-height:300px"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- Otomatik kaydetme + örnek doldur + doğrulama + canlı önizleme ----
+(function(){
+  var form = document.getElementById('flowForm');
+  if (!form) return;
+
+  var flowId = "{{ flow.id }}";
+  var STORAGE_KEY = "devletyol_autosave_" + flowId;
+  var clientError = document.getElementById('clientError');
+  var nextBtn = document.getElementById('nextBtn');
+  var sampleBtn = document.getElementById('sampleBtn');
+  var livePreview = document.getElementById('livePreview');
+
+  // Otomatik Kaydet
+  function save(){
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function(el){
+      if (!el.name) return;
+      data[el.name] = el.value || "";
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e){}
+    return data;
+  }
+  function restore(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      var data = JSON.parse(raw);
+      Array.prototype.forEach.call(form.elements, function(el){
+        if (el.name && data.hasOwnProperty(el.name) && !el.value){
+          el.value = data[el.name];
+        }
+      });
+      return data;
+    } catch(e){ return {}; }
+  }
+  restore();
+
+  // Basit örnek doldur (alan adına göre makul örnekler)
+  sampleBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(form.elements, function(el){
+      if (!el.name) return;
+      var n = el.name.toLowerCase();
+      if (n.includes('ad') && n.includes('soy')) el.value = "Ahmet Yılmaz";
+      else if (n.includes('tc')) el.value = "10000000146"; // basit 11 hane (örnek)
+      else if (n.includes('telefon') || n.includes('gsm')) el.value = "05551234567";
+      else if (n.includes('email') || n.includes('e-posta')) el.value = "ornek@mail.com";
+      else if (n.includes('iban')) el.value = "TR000000000000000000000000";
+      else if (el.tagName === 'TEXTAREA') el.value = "Konu hakkında açıklamalarımı bilgilerinize sunarım.";
+      else if (!el.value) el.value = "—";
+    });
+    save();
+    requestPreview();
+  });
+
+  // Doğrulamalar (client-side)
+  function validate(){
+    clientError.classList.add('d-none');
+    clientError.textContent = "";
+
+    // hangi regex?
+    var bad = null;
+    Array.prototype.forEach.call(form.elements, function(el){
+      if (bad) return;
+      if (!el.name) return;
+      var rule = el.getAttribute('data-validate') || '';
+      var val = (el.value || '').trim();
+      if (!rule || !val) return;
+
+      if (rule === 'tc') {
+        // 11 hane & basit kontrol (detay algoritma değil)
+        if (!/^\d{11}$/.test(val)) bad = "T.C. Kimlik No 11 hane olmalıdır.";
+      } else if (rule === 'email') {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) bad = "E-posta adresi geçersiz.";
+      } else if (rule === 'phone') {
+        if (!/^0?\d{10,11}$/.test(val)) bad = "Telefon numarası 10-11 haneli olmalıdır.";
+      } else if (rule === 'iban') {
+        if (!/^TR\d{24}$/i.test(val.replace(/\s/g,''))) bad = "IBAN TR ile başlamalı ve 26 haneli olmalıdır.";
+      }
+    });
+
+    if (bad) {
+      clientError.textContent = bad;
+      clientError.classList.remove('d-none');
+      return false;
+    }
+    return true;
+  }
+
+  nextBtn.addEventListener('click', function(ev){
+    if (!validate()){
+      ev.preventDefault();
+      return false;
+    }
+    save();
+  });
+
+  form.addEventListener('input', function(){
+    save();
+    requestPreview();
+  });
+
+  // Canlı önizleme (server render) — mevcut form + session birleşir
+  var previewTimer;
+  function requestPreview(){
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(function(){
+      var data = {};
+      Array.prototype.forEach.call(form.elements, function(el){
+        if (el.name) data[el.name] = el.value || "";
+      });
+      fetch("{{ url_for('api_preview', flow_id=flow.id) }}", {
+        method: "POST",
+        headers: { "Content-Type":"application/json" },
+        body: JSON.stringify(data)
+      })
+      .then(r => r.json())
+      .then(j => { livePreview.textContent = j.text || ""; })
+      .catch(() => {});
+    }, 200);
+  }
+  // ilk yüklemede önizleme
+  requestPreview();
+})();
+</script>
+{% endblock %}

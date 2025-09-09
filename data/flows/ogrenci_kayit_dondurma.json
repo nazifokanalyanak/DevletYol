@@ -1,0 +1,15 @@
+{
+  "id": "ogrenci_kayit_dondurma",
+  "title": "Öğrenci İşleri – Kayıt Dondurma",
+  "description": "Üniversite kaydını dondurma dilekçesi.",
+  "deadline_days": 15,
+  "doc_template": "ogrenci_kayit_dondurma.txt.j2",
+  "questions": [
+    {"var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true},
+    {"var": "ogrenci_no", "label": "Öğrenci No", "type": "text", "required": true},
+    {"var": "universite", "label": "Üniversite", "type": "text", "required": true},
+    {"var": "fakulte", "label": "Fakülte / Bölüm", "type": "text", "required": true},
+    {"var": "donem", "label": "Dondurulacak Dönem", "type": "text", "required": true},
+    {"var": "gerekce", "label": "Gerekçe", "type": "textarea", "required": true}
+  ]
+}

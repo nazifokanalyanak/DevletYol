@@ -1,0 +1,15 @@
+{
+  "id": "ehliyet_kayip",
+  "title": "Ehliyet Kayıp/Yenileme Başvuru Dilekçesi",
+  "description": "Kayıp/çalıntı ehliyet için başvuru.",
+  "doc_template": "ehliyet_kayip.txt.j2",
+  "deadline_days": 0,
+  "legal_note": "Kayıp/çalıntı durumunda emniyet veya nüfus müdürlüğüne bildirim gerekir.",
+  "questions": [
+    { "var": "ad_soyad", "label": "Ad Soyad", "type": "text", "required": true },
+    { "var": "tc_kimlik", "label": "T.C. Kimlik No", "type": "text", "validate": "tc" },
+    { "var": "kayip_tarihi", "label": "Kayıp/Çalıntı Tarihi", "type": "text", "required": true },
+    { "var": "olay_aciklama", "label": "Olay Açıklaması", "type": "textarea", "required": true },
+    { "var": "telefon", "label": "Telefon", "type": "text", "validate": "phone" }
+  ]
+}
